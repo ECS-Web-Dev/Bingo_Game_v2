@@ -11,8 +11,11 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "admin": "^1.4.1",
     "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
     "express": "^5.1.0",
+    "firebase": "^12.4.0",
     "mongodb-memory-server": "^10.1.4",
     "mongoose": "^8.16.4"
   }

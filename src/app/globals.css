@@ -3,7 +3,7 @@
 @tailwind utilities;
 /* light and dark theme variables */
 :root {
-  --background: #ffffff;
+  --background: #e30d0d;
   --foreground: #171717;
 }
 

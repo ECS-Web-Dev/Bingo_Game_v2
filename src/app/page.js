@@ -1,13 +1,26 @@
-'use client'; //file should run in client side
+"use client"; 
 import { useState, useEffect } from 'react';
-import Header from './components/Header';
-import Card from './components/Card';
-import Popup from './components/Popup';
+import { useAuth } from '../contexts/authContext';
+import Header from '../components/Header';
+import Card from '../components/Card';
+import Popup from '../components/Popup';
 
 function Home() {
+  const { user, initializing } = useAuth();
+  if (initializing) return <p>Checking session…</p>;
+  if (!user) {
+    return (
+      <main className="max-w-md mx-auto text-center space-y-4">
+        <p>Please <a className="underline" href="/login">log in</a> to play.</p>
+        <p>New here? <a className="underline" href="/signup">Create an account</a>.</p>
+      </main>
+    );
+  }
+
   const [done, setDone] = useState([]); //array of clicked box ids
   const [winner, setWinner] = useState(false);
   const [boxData, setBoxData] = useState([]);
+  
 
   //fetch boxes from API- useeffect hook takes 2 arguements: a callback function and a dependency array
   //(tells react when to re-run the effect)
